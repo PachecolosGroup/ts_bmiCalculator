@@ -1,122 +1,106 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import React, { useState } from "react";
+import Healthy from "./assets/bodyShapes/healthy.png";
+import Over from "./assets/bodyShapes/overweight.png";
+import Under from "./assets/bodyShapes/underweight.png";
+
+import "./index.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  //State
+
+  const [weight, setWeight] = useState(0);
+  const [height, setHeight] = useState(0);
+  const [bmi, setBmi] = useState("");
+  const [message, setMessage] = useState("");
+
+  let calcBmi = (event) => {
+    //prevent submitting;
+    event.preventDefault();
+
+    if (weight === 0 || height === 0) {
+      alert("please enter a valid number");
+    } else {
+      let bmi = (weight / (height * height)) * 703;
+      setBmi(bmi.toFixed(1));
+
+      //Logic for msg
+
+      if (bmi < 25) {
+        setMessage("You are underweight");
+      } else if (bmi >= 25 && bmi < 30) {
+        setMessage("You are a healthy weight / Tienes un peso saludable");
+      } else if (bmi >= 30 && bmi < 35) {
+        setMessage("You are overweight / Tienes sobrepeso");
+      } else {
+        setMessage("You are obese / Tienes obesidad");
+      }
+    }
+  };
+
+  //reload
+  let reload = () => {
+    window.location.reload();
+  };
+
+  //images showed after calculation
+  let imgSrc;
+
+  if (bmi < 1) {
+    imgSrc = null;
+  } else {
+    if (bmi < 25) {
+      imgSrc = Under;
+    } else if (bmi >= 25 && bmi < 30) {
+      imgSrc = Healthy;
+    } else {
+      imgSrc = Over;
+    }
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="app">
+      <div className="container">
+        <h2 className="center">BMI Calculator</h2>
+        <p className="center">Calculadora normal en kgs y metros </p>
 
-      <div className="ticks"></div>
+        <form onSubmit={calcBmi}>
+          <div>
+            <label>Height (mts)</label>
+            <input
+              type="number"
+              value={height}
+              onChange={(e) => setHeight(e?.target.value)}
+            />
+          </div>
+          <div>
+            <label>Weight (kgs)</label>
+            <input
+              type="number"
+              value={weight}
+              onChange={(e) => setWeight(e?.target.value)}
+            />
+          </div>
+          <div>
+            <button className="btn" type="submit" onClick={calcBmi}>
+              Submit
+            </button>
+            <button className="btn btn-outline" type="submit" onClick={reload}>
+              Clear
+            </button>
+          </div>
+        </form>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        <div className="center">
+          <h3>Your BMI is: {bmi}</h3>
+          <p>{message}</p>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        <div className="img-container">
+          <img src={imgSrc} alt="BMI Category"></img>
+        </div>
+      </div>
+    </div>
+  );
 }
 
-export default App
+export default App;
